@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mozi applikáció</title>
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#c62828">
+
+<link rel="apple-touch-icon" href="images/mozi-ikon-192.png">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-title" content="Moziapp">
+
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <header>
+        <h1 class="h1">4K élmény</h1>
+
+        <section>
+            <nav class="menu">
+                <a href="#fooldal">Főoldal</a>
+                <a href="#filmek">Filmek</a>
+                <a href="#jegyeim" onclick="jegyeimMegjelenitese()">Jegyeim</a>
+            </nav>
+        </section>
+        
+        
+
+
+    </header>
+
+
+    <main>
+        <section  id="fooldal" class="fooldal">Főoldal</section> 
+        
+        <section>
+
+            <h2>Rólunk</h2>
+                <p><br>Üdvözlünk mozi világában, ahol a filmek életre kelnek, és minden vetítés egy új élményt kínál! Célunk, hogy látogatóink számára ne csupán egy egyszerű filmnézést, hanem egy igazán különleges kikapcsolódást biztosítsunk. 
+                    Hiszünk abban, hogy a mozi sokkal több, mint egy vászon és néhány szék: egy olyan hely, ahol néhány órára kiszakadhatunk a hétköznapokból, átélhetünk izgalmas kalandokat, megismerhetünk különleges történeteket, és együtt élvezhetjük a filmek varázsát.
+                    Mozinkban minden korosztály megtalálhatja a számára megfelelő szórakozást. Kínálatunkban megtalálhatók a legújabb mozifilmek, a látványos akciófilmek, a szórakoztató vígjátékok, a romantikus történetek, valamint az egész család számára élvezhető animációs filmek is. 
+                    Folyamatosan arra törekszünk, hogy változatos filmkínálattal és kellemes környezettel várjuk vendégeinket.
+                    Számunkra fontos, hogy minden látogatás emlékezetes legyen. Legyen szó egy baráti mozizásról, egy családi programról vagy egy kellemes esti kikapcsolódásról, szeretnénk, hogy nálunk mindenki megtalálja a tökéletes filmet és a számára megfelelő élményt.
+                    Fedezd fel aktuális filmkínálatunkat, válaszd ki kedvencedet, és merülj el a mozi varázslatos világában!
+                    Nálunk minden történet egy új élménnyel kezdődik!
+
+
+
+                </p>    
+
+        </section>
+
+
+
+       
+
+
+
+        <section id="filmek" class="filmek">
+            <h2>Filmek</h2>
+
+            <div class="film-container">
+                <div class="film">
+                     <img class="mozi 1" src="images/mozi 1.webp" alt="Mozi kép">
+                     <h3>A vadon szíve</h3>
+                     <button onclick="filmReszletek(this)">Részletek</button>
+                     <button onclick="jegyfoglalas(this)">Jegyfoglalás</button>
+                </div>
+
+
+
+                <div class="film">
+                     <img class="mozi 1" src="images/mozi 2.webp" alt="Mozi kép">
+                     <h3>A pokol élővilága</h3>
+                     <button onclick="filmReszletek(this)">Részletek</button>
+                     <button onclick="jegyfoglalas(this)">Jegyfoglalás</button>
+                </div>
+
+
+
+
+                <div class="film">
+                     <img class="mozi 1" src="images/mozi 3.webp" alt="Mozi kép">
+                     <h3>Az örökség</h3>
+                     <button onclick="filmReszletek(this)">Részletek</button>
+                     <button onclick="jegyfoglalas(this)">Jegyfoglalás</button>
+                </div>
+
+
+                <div class="film">
+                     <img class="mozi 1" src="images/mozi 5.webp" alt="Mozi kép">
+                     <h3>Az éhezők viadala:Az aratás hajnala</h3>
+                     <button onclick="filmReszletek(this)">Részletek</button>
+                     <button onclick="jegyfoglalas(this)">Jegyfoglalás</button>
+                </div>
+                
+
+                <div class="film">
+                     <img class="mozi 1" src="images/mozi 6.webp" alt="Mozi kép">
+                     <h3>Johnny Depp mint Ebenezer</h3>
+                     <button onclick="filmReszletek(this)">Részletek</button>
+                     <button onclick="jegyfoglalas(this)">Jegyfoglalás</button>
+                </div>
+
+            </div>
+
+
+            <section id="filmAdatlap" style="display: none;"></section>
+             <section id="ulesValaszto" style="display: none;">
+    <h2>Válaszd ki az ülőhelyeidet!</h2>
+
+    <h3 id="kivalasztottFilm"></h3>
+
+    <p class="vaszon">VÁSZON</p>
+    <div class="jelmagyarazat">
+    <span><i class="jel szabad"></i> Szabad</span>
+    <span><i class="jel kivalasztott"></i> Kiválasztott</span>
+    <span><i class="jel foglalt"></i> Foglalt</span>
+</div>
+
+    <div id="ulesek"></div>
+
+    <p id="kivalasztottHelyek">Kiválasztott helyek: 0</p>
+
+    <p id="fizetendo">Fizetendő: 0 Ft</p>
+
+    <button id="foglalasVeglegesitese">
+        Foglalás véglegesítése
+    </button>
+
+    <button id="ulesValasztoBezarasa">
+        Bezárás
+    </button>
+</section>
+            
+
+
+        </section>    
+        <section id="jegyeim">
+            <h2>Jegyeim</h2>
+
+            <p>
+                Itt találod a lefoglalt jegyeidet és a közelgő vetítéseidet.
+                Tekintsd át foglalásaid részleteit, és készülj fel a következő mozis élményedre!
+                Ha még nincs jegyed, fedezd fel aktuális filmkínálatunkat,
+                és foglalj helyet a következő vetítésre!
+            </p>
+
+            <div id="foglalasLista">
+                <p>A foglalások betöltése folyamatban...</p>
+            </div>
+
+            <a href="#filmek" class="felfedezes">
+                Filmek felfedezése
+            </a>
+        </section>
+
+        <section class="nyitvatartas">
+            <h2>Nyitvatartás</h2>
+
+
+    <table>
+        <tr>
+            <th>Nap</th>
+            <th>Nyitás</th>
+            <th>Zárás</th>
+        </tr>
+        <tr>
+            <td>Hétfő</td>
+            <td>12:00</td>
+            <td>22:00</td>
+        </tr>
+        <tr>
+            <td>Kedd</td>
+            <td>10:00</td>
+            <td>22:00</td>
+        </tr>
+        <tr>
+            <td>Szerda</td>
+            <td>11:00</td>
+            <td>22:00</td>
+        </tr>
+        <tr>
+            <td>Csütörtök</td>
+            <td>10:00</td>
+            <td>22:00</td>
+        </tr>
+        <tr>
+            <td>Péntek</td>
+            <td>11:00</td>
+            <td>23:00</td>
+        </tr>
+        <tr>
+            <td>Szombat</td>
+            <td>10:00</td>
+            <td>23:00</td>
+        </tr>
+        <tr>
+            <td>Vasárnap</td>
+            <td>10:00</td>
+            <td>22:00</td>
+        </tr>
+    </table>
+            
+        </section>
+
+
+
+
+
+    </main>
+
+   <script src="script.js"></script>
+   
+    <footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-logo">
+            <h2>4K élmény</h2>
+            <p>A mozi, ahol az élmény kezdődik.</p>
+        </div>
+
+        <div class="footer-menu">
+            <h3>Menü</h3>
+            <a href="#fooldal">Főoldal</a>
+            <a href="#filmek">Filmek</a>
+            <a href="#jegyeim">Jegyeim</a>
+        </div>
+
+        <div class="footer-info">
+            <h3>Információk</h3>
+            <p>Kapcsolat</p>
+            <p>Házirend</p>
+            <p>Adatvédelem</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 4K élmény | Készítette: Takács Tamás</p>
+    </div>
+</footer>
+
+</body>
+</html>
