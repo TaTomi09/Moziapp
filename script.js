@@ -79,7 +79,7 @@ async function jegyfoglalas(gomb) {
 
         // Korábban lefoglalt helyek lekérése
         let valasz = await fetch(
-            "http://localhost:8080/api/ulesrend?film=" +
+            "http://192.168.0.236:8080/api/ulesrend?film=" +
             encodeURIComponent(filmNev)
         );
 
@@ -166,7 +166,7 @@ async function jegyfoglalas(gomb) {
                     let jegyekSzama = kivalasztottHelyek.length;
 
                     let foglalasValasz = await fetch(
-                        "http://localhost:8080/api/foglalas",
+                        "http://192.168.0.236:8080/api/foglalas",
                         {
                             method: "POST",
 
@@ -224,7 +224,7 @@ async function jegyfoglalas(gomb) {
 
 
 // Kapcsolat tesztelése a Java-szerverrel
-fetch("http://localhost:8080/api/kapcsolat")
+fetch("http://192.168.0.236:8080/api/kapcsolat")
     .then(valasz => valasz.json())
     .then(adat => {
         alert(adat.uzenet);
@@ -239,7 +239,7 @@ fetch("http://localhost:8080/api/kapcsolat")
 async function jegyeimMegjelenitese() {
 
     try {
-        let valasz = await fetch("http://localhost:8080/api/jegyeim");
+        let valasz = await fetch("http://192.168.0.236:8080/api/kapcsolat");
         let adat = await valasz.json();
 
         let foglalasok = adat.foglalasok;
